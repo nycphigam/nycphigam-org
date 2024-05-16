@@ -1,0 +1,24 @@
+{% load static %}
+<header id="header" class="fixed-top d-flex align-items-center">
+  <div class="container d-flex justify-content-between">
+
+    <div class="logo">
+      <h1><a href="{% url 'index' %}"><img src="{% static 'hq_assets/Phi Gamma Delta BCL Logo - Shield - Color.png' %}"
+                                           class="img-fluid">&nbsp;NYC Phi Gam</a></h1>
+    </div>
+
+    <nav id="navbar" class="navbar">
+      <ul>
+        <li><a class="nav-link scrollto" href="#about">About Us</a></li>
+        <li><a class="nav-link scrollto" href="#leadership">Leadership</a></li>
+        <li><a class="nav-link scrollto" href="#events">Upcoming Events</a></li>
+        <li><a class="nav-link scrollto " href="#gallery">Gallery</a></li>
+        <li><a class="nav-link scrollto" href="#faq">FAQ</a></li>
+        <li><a class="nav-link" href="https://phigam.org/">Headquarters<i class="bx bx-link-external"></i></a></li>
+        <li><a class="nav-link scrollto" href="#faq">Contact Us</a></li>
+      </ul>
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+
+  </div>
+</header>
