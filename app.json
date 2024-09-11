@@ -1,6 +1,5 @@
 {
   "addons": [
-    "mailgun",
     "heroku-postgresql"
   ],
   "buildpacks": [
@@ -9,6 +8,13 @@
     }
   ],
   "env": {
+  },
+  "environments": {
+    "test": {
+      "scripts": {
+        "test": "python manage.py test"
+      }
+    }
   },
   "formation": {
     "worker": {
@@ -20,7 +26,7 @@
   },
   "name": "nycphigam.org",
   "scripts": {
-    "postdeploy": "./manage.py migrate"
+    "postdeploy": "python manage.py migrate"
   },
   "stack": "heroku-22"
 }
