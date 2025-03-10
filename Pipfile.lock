@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "6bca5d582b1d2b29c422d333977d8628fedcc56bc4142d426f13ab80e7f15bca"
+            "sha256": "f87c47cb1be0ca2cd1c6a3b9f1062b51437ce941481a1e755eb95bc3e0597764"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -404,12 +404,12 @@
         },
         "ipython": {
             "hashes": [
-                "sha256:377ea91c8226b48dc9021ac9846a64761abc7ddf74c5efe38e6eb06f6e052f3a",
-                "sha256:3e878273824b52e0a2280ed84f8193aba8c4ba9a6f45a438348a3d5ef1a34bd0"
+                "sha256:143ef3ea6fb1e1bffb4c74b114051de653ffb7737a3f7ab1670e657ca6ae8c44",
+                "sha256:ec7b479e3e5656bf4f58c652c120494df1820f4f28f522fb7ca09e213c2aab52"
             ],
             "index": "pypi",
             "markers": "python_version >= '3.11'",
-            "version": "==9.0.1"
+            "version": "==9.0.2"
         },
         "ipython-pygments-lexers": {
             "hashes": [
