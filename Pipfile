@@ -6,7 +6,7 @@ verify_ssl = true
 [dev-packages]
 
 [packages]
-psycopg = "==3.2.5"
+psycopg = "==3.2.6"
 dj-database-url = "==2.3.0"
 pytz = "==2025.1"
 django-extensions = "==3.2.3"
