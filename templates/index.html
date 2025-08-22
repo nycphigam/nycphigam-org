@@ -8,51 +8,11 @@
       <h1>Xi Graduate Chapter</h1>
       <h2>Founded in 1898, relaunched in march 2024.<br/>Open to all graduates from the Tri-State Area.</h2>
       <a href="https://airtable.com/appioJgh543Afbagz/pagPt9uZNXm1Wzece/form" class="btn-get-started scrollto">Register Now</a>
+      <a href="{% url 'pig-dinner' %}" class="btn-get-started scrollto" style="margin-left: 10px;">Pig Dinner</a>
     </div>
   </section>
 
   <main id="main">
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="row">
-          <div class="col-xl-6 col-lg-7" data-aos="fade-right">
-            <img src="{% static 'photos/about_us.jpg' %}" class="img-fluid" alt="">
-          </div>
-          <div class="col-xl-6 col-lg-5 pt-5 pt-lg-0">
-            <h3 data-aos="fade-up">About us</h3>
-            <p data-aos="fade-up">Originally founded in 1898, the Xi Graduate Chapter has proved year after year that the Phi Gamma Delta fraternity is not for college days alone. Providing opportunities for brothers from chapters across the country to come together and bond through brotherhood, community service, and undergraduate mentorship. All in the greatest city in the world.</p>
-            <p data-aos="fade-up">In 2020 the COVID-19 pandemic caused the chapter to lose it's national recognition. On February 15th 2024 a group of brothers decided to revive the historic chapter. The chapter was officially recognized and granted active status at the 176th Ekklesia on August 16th, 2024. Now over 100 members and growing, we charge forth towards restoring the chapter to it's former glory.</p>
-            <p data-aos="fade-up">For more information about our storied history:</p>
-            <div data-aos="fade-up">
-              <li><a href="https://connect.phigam.org/earlyhistory">Fraternity Early History</a></li>
-              <li><a href="https://connect.phigam.org/graduatechapters2012">The Story of Graduate Chapters</a></li>
-              <li><a href="https://connect.phigam.org/b9-pages/about/history/newyork">History of Phi Gamma Delta in NYC</a></li>
-              <li><a href="https://phigamarchives.historyit.com/items/view/history/16404/gallery">1929 March Newsletter Xi Graduate Chapter (New York Club News)</a></li>
-            </div>
-            {#          <div class="icon-box" data-aos="fade-up">#}
-            {#            <i class="bx bxs-graduation"></i>#}
-            {#            <h4>Corporis voluptates sit</h4>#}
-            {#            <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>#}
-            {#          </div>#}
-            {##}
-            {#          <div class="icon-box" data-aos="fade-up" data-aos-delay="100">#}
-            {#            <i class="bx bxs-graduation"></i>#}
-            {#            <h4>Ullamco laboris nisi</h4>#}
-            {#            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>#}
-            {#          </div>#}
-            {##}
-            {#          <div class="icon-box" data-aos="fade-up" data-aos-delay="200">#}
-            {#            <i class="bx bxs-graduation"></i>#}
-            {#            <h4>Ullamco laboris nisi</h4>#}
-            {#            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>#}
-            {#          </div>#}
-
-          </div>
-        </div>
-
-      </div>
-    </section>
     <section id="leadership" class="leadership section-bg">
       <div class="container">
 
@@ -118,66 +78,47 @@
               </div>
             </div>
           </div>
-
-          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="member">
-              <img src="{% static 'photos/leadership/sean-brewer.jpg' %}" class="img-fluid" alt="">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Sean Brewer</h4>
-                  <span>Social Chairman</span>
-                  <span>Kansas 2005</span>
-                </div>
-                <div class="social">
-                  {#                <a href=""><i class="bi bi-twitter"></i></a>#}
-                  {#                <a href=""><i class="bi bi-facebook"></i></a>#}
-                  {#                <a href=""><i class="bi bi-instagram"></i></a>#}
-                  <a href="#"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="member">
-              <img src="{% static 'photos/leadership/scott-lechky.jpg' %}" class="img-fluid" alt="">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>Scott Lechky</h4>
-                  <span>Pig Dinner Chairman</span>
-                  <span>Vanderbilt 2012</span>
-                </div>
-                <div class="social">
-                  {#                <a href=""><i class="bi bi-twitter"></i></a>#}
-                  {#                <a href=""><i class="bi bi-facebook"></i></a>#}
-                  {#                <a href=""><i class="bi bi-instagram"></i></a>#}
-                  <a href="#"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
-
-    <section id="events" class="events">
+    
+    <section id="about" class="about">
       <div class="container">
 
-        <div class="section-title" data-aos="fade-up">
-          <h2>Upcoming Events</h2>
-        </div>
-
         <div class="row">
-
-          <div class="col-12 content-item" data-aos="fade-up">
-            <span>November 16, 2024 @ 6pm</span>
-            <h4>2024 Pig Dinner</h4>
-            <h6>Trattoria One Fifth</h6>
-            <p class="mb-3"><small>1 5th Ave, New York, NY 10003</small></p>
-            <p>The Xi Graduate Chapter invites you to celebrate its relaunch and 126th Anniversary on Saturday, November 16, at its Frank Norris Pig Dinner hosted at Trattoria One Fifth in Greenwich Village, Manhattan.</p>
-            <p><a href="https://nycpig2024.splashthat.com">Purchase Tickets Here</a>!</p>
+          <div class="col-xl-6 col-lg-7" data-aos="fade-right">
+            <img src="{% static 'photos/about_us.jpg' %}" class="img-fluid" alt="">
           </div>
+          <div class="col-xl-6 col-lg-5 pt-5 pt-lg-0">
+            <h3 data-aos="fade-up">About us</h3>
+            <p data-aos="fade-up">Originally founded in 1898, the Xi Graduate Chapter has proved year after year that the Phi Gamma Delta fraternity is not for college days alone. Providing opportunities for brothers from chapters across the country to come together and bond through brotherhood, community service, and undergraduate mentorship. All in the greatest city in the world.</p>
+            <p data-aos="fade-up">In 2020 the COVID-19 pandemic caused the chapter to lose it's national recognition. On February 15th 2024 a group of brothers decided to revive the historic chapter. The chapter was officially recognized and granted active status at the 176th Ekklesia on August 16th, 2024. Now over 100 members and growing, we charge forth towards restoring the chapter to it's former glory.</p>
+            <p data-aos="fade-up">For more information about our storied history:</p>
+            <div data-aos="fade-up">
+              <li><a href="https://connect.phigam.org/earlyhistory">Fraternity Early History</a></li>
+              <li><a href="https://connect.phigam.org/graduatechapters2012">The Story of Graduate Chapters</a></li>
+              <li><a href="https://connect.phigam.org/b9-pages/about/history/newyork">History of Phi Gamma Delta in NYC</a></li>
+              <li><a href="https://phigamarchives.historyit.com/items/view/history/16404/gallery">1929 March Newsletter Xi Graduate Chapter (New York Club News)</a></li>
+            </div>
+            {#          <div class="icon-box" data-aos="fade-up">#}
+            {#            <i class="bx bxs-graduation"></i>#}
+            {#            <h4>Corporis voluptates sit</h4>#}
+            {#            <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>#}
+            {#          </div>#}
+            {##}
+            {#          <div class="icon-box" data-aos="fade-up" data-aos-delay="100">#}
+            {#            <i class="bx bxs-graduation"></i>#}
+            {#            <h4>Ullamco laboris nisi</h4>#}
+            {#            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>#}
+            {#          </div>#}
+            {##}
+            {#          <div class="icon-box" data-aos="fade-up" data-aos-delay="200">#}
+            {#            <i class="bx bxs-graduation"></i>#}
+            {#            <h4>Ullamco laboris nisi</h4>#}
+            {#            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>#}
+            {#          </div>#}
 
+          </div>
         </div>
 
       </div>

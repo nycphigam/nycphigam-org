@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <main id="main">
+    <section class="breadcrumbs">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li>Pig Dinner</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-page">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Frank Norris Pig Dinner</h1>
+            
+            <img src="{% static 'photos/pig-dinner-splash-square.jpeg' %}" alt="Frank Norris Pig Dinner" class="img-fluid rounded w-100 mb-4">
+
+            <p>The Xi Graduate Chapter invites you to join the brotherhood for its annual Frank Norris Pig Dinner on Saturday, November 15 in Midtown Manhattan.</p>
+
+            <p>The evening will begin with a social hour at a nearby bar followed by dinner at Fogo de Chao, a rodízio-style steakhouse featuring an endless array of grilled meats as well as an extensive salad bar.</p>
+
+            <p>Dinner will include an open bar for the two-hour program.</p>
+
+            <p>Following dinner, the brotherhood will continue the evening's fellowship as the night unfolds.</p>
+
+            <hr class="my-4">
+
+            <h3>Location</h3>
+            <p><strong>Fogo de Chão Brazilian Steakhouse</strong><br>
+            40 W 53rd St, New York, NY 10019, USA</p>
+            
+            <div class="mb-4">
+              <iframe src="https://maps.google.com/maps?q=Fogo+de+Chao+40+W+53rd+St+New+York+NY+10019&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <p>We will meet at a local drinking establishment at 6:00p and walk to the dinner venue around 7:45p to continue with the evening.</p>
+
+            <div class="row mt-5">
+              <div class="col-md-12">
+                <h3 class="text-center mb-4">Purchase Tickets</h3>
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <div class="card text-center">
+                      <div class="card-body">
+                        <h5 class="card-title">Dues Paying Members</h5>
+                        <h4 class="text-primary">$175</h4>
+                        <p class="card-text">For current dues paying members</p>
+                        <!-- Payment link will be added here -->
+                        <div class="payment-link-placeholder">
+                          <em>Payment link coming soon</em>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="card text-center">
+                      <div class="card-body">
+                        <h5 class="card-title">Non-Dues Paying Members</h5>
+                        <h4 class="text-primary">$200</h4>
+                        <p class="card-text">For non-dues paying members</p>
+                        <!-- Payment link will be added here -->
+                        <div class="payment-link-placeholder">
+                          <em>Payment link coming soon</em>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <div class="card text-center">
+                      <div class="card-body">
+                        <h5 class="card-title">Pay Dues</h5>
+                        <h4 class="text-primary">$100</h4>
+                        <p class="card-text">Pay your dues</p>
+                        <!-- Payment link will be added here -->
+                        <div class="payment-link-placeholder">
+                          <em>Payment link coming soon</em>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-warning text-center mt-4">
+              <strong>Price Increase Notice:</strong> Ticket prices will increase to $220 on September 1st!
+            </div>
+
+            <div class="alert alert-info">
+              <p><strong>Venue capacity is STRICTLY LIMITED to 44 brothers.</strong> Tickets are anticipated to sell out well in advance so brothers are encouraged to secure their seat as soon as possible.</p>
+
+              <p>Brothers with dietary restrictions or other accommodations are asked to contact the Cabinet at <a href="mailto:secretary@nycphigam.org">secretary@nycphigam.org</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
