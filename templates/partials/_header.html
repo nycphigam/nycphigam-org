@@ -9,13 +9,12 @@
 
     <nav id="navbar" class="navbar">
       <ul>
-        <li><a class="nav-link scrollto" href="#about">About Us</a></li>
-        <li><a class="nav-link scrollto" href="#leadership">Leadership</a></li>
-        <li><a class="nav-link scrollto " href="#gallery">Gallery</a></li>
-        <li><a class="nav-link scrollto" href="#faq">FAQ</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#leadership{% else %}{% url 'index' %}#leadership{% endif %}">Leadership</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#about{% else %}{% url 'index' %}#about{% endif %}">About Us</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#gallery{% else %}{% url 'index' %}#gallery{% endif %}">Gallery</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#faq{% else %}{% url 'index' %}#faq{% endif %}">FAQ</a></li>
         <li><a class="nav-link" href="{% url 'pig-dinner' %}">Pig Dinner</a></li>
         <li><a class="nav-link" href="https://phigam.org/">Headquarters<i class="bx bx-link-external"></i></a></li>
-        <li><a class="nav-link scrollto" href="#faq">Contact Us</a></li>
       </ul>
       <i class="bi bi-list mobile-nav-toggle"></i>
     </nav>
