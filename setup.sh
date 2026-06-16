@@ -5,18 +5,17 @@ if ! command -v pyenv &>/dev/null; then
 	brew install pyenv
 fi
 
-# Install Python 3.11.6
+# Install Python 3.11.6 and set as local version
 pyenv install -s 3.11.6
+pyenv local 3.11.6
 
 # Install pipenv if not exists
 if ! command -v pipenv &>/dev/null; then
 	pip install pipenv
 fi
 
-# Install dependencies if Pipfile.lock doesn't exist
-if [ ! -f "Pipfile.lock" ]; then
-	pipenv install
-fi
+# Install dependencies
+pipenv install
 
 # Install postgres if not exists
 if ! command -v postgres &>/dev/null; then
