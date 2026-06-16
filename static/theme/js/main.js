@@ -228,10 +228,13 @@
    * Animation on scroll
    */
   window.addEventListener('load', () => {
+    // Derive AOS duration from the CSS --transition variable so one knob controls all animation speed
+    const style = getComputedStyle(document.documentElement)
+    const aosDuration = parseFloat(style.getPropertyValue('--transition')) * 1000 || 300
     AOS.init({
-      duration: 1000,
+      duration: aosDuration,
       easing: 'ease-in-out',
-      once: true,
+      once: false,
       mirror: false
     })
   });

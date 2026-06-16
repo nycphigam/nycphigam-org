@@ -12,6 +12,7 @@
 :root {
   --purple: #500878;
   --gold: #dba900;
+  --transition: 0.3s;
 }
 
 /*--------------------------------------------------------------
@@ -60,7 +61,7 @@ h6 {
   width: 40px;
   height: 40px;
   border-radius: 4px;
-  transition: all 0.4s;
+  transition: all var(--transition);
 }
 
 .back-to-top i {
@@ -93,7 +94,7 @@ h6 {
 --------------------------------------------------------------*/
 #header {
   height: 70px;
-  transition: all 0.5s;
+  transition: all var(--transition);
   z-index: 997;
   background: #000;
 }
@@ -161,7 +162,7 @@ h6 {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.8);
   white-space: nowrap;
-  transition: 0.3s;
+  transition: var(--transition);
   position: relative;
 }
 
@@ -182,7 +183,8 @@ h6 {
   background-color: var(--gold);
   visibility: hidden;
   width: 0px;
-  transition: all 0.3s ease-in-out 0s;
+  /* faster than global --transition for snappy feel; 0.1s delay prevents flicker on fast mouse movement */
+  transition: all 0.15s ease-out 0.1s;
 }
 
 .navbar a:hover:before,
@@ -211,7 +213,7 @@ h6 {
   visibility: hidden;
   background: #fff;
   box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
-  transition: 0.3s;
+  transition: var(--transition);
 }
 
 .navbar .dropdown ul li {
@@ -273,7 +275,7 @@ h6 {
   cursor: pointer;
   display: none;
   line-height: 0;
-  transition: 0.5s;
+  transition: var(--transition);
 }
 
 @media (max-width: 991px) {
@@ -294,7 +296,7 @@ h6 {
   left: 0;
   bottom: 0;
   background: rgba(16, 31, 29, 0.9);
-  transition: 0.3s;
+  transition: var(--transition);
   z-index: 0;
 }
 
@@ -314,7 +316,7 @@ h6 {
   padding: 10px 0;
   background-color: #fff;
   overflow-y: auto;
-  transition: 0.3s;
+  transition: var(--transition);
 }
 
 .navbar-mobile>ul>li+li {
@@ -407,6 +409,7 @@ h6 {
 
 #register {
   padding: 60px 0;
+  z-index: 1;
 }
 
 #hero .container {
@@ -436,7 +439,7 @@ h6 {
   display: inline-block;
   padding: 8px 28px;
   border-radius: 4px;
-  transition: 0.5s;
+  transition: var(--transition);
   border: 2px solid #fff;
   color: #fff;
 }
@@ -655,7 +658,7 @@ section {
 .features .nav-link {
   border: 0;
   padding: 20px;
-  transition: 0.3s;
+  transition: var(--transition);
   color: #21413c;
 }
 
@@ -704,7 +707,7 @@ section {
   overflow: hidden;
   margin: 0;
   background: #fff;
-  transition: all 0.3s ease-in-out;
+  transition: all var(--transition) ease-in-out;
   border-radius: 15px;
   text-align: center;
   border-bottom: 3px solid #fff;
@@ -837,6 +840,14 @@ section {
 /*--------------------------------------------------------------
 # Gallery
 --------------------------------------------------------------*/
+/* z-index above #register so hovered items aren't behind it;
+   overflow visible so scaled items aren't clipped by the section boundary */
+#gallery {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+
 .gallery .gallery-item {
   margin-bottom: 30px;
 }
@@ -862,7 +873,7 @@ section {
   text-transform: uppercase;
   color: #444444;
   margin-bottom: 5px;
-  transition: all 0.3s ease-in-out;
+  transition: all var(--transition) ease-in-out;
 }
 
 .gallery #gallery-flters li:hover,
@@ -880,12 +891,12 @@ section {
   z-index: 1;
   background: rgba(0, 0, 0, 0.6);
   height: 250px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+  transition: transform var(--transition) ease, box-shadow var(--transition) ease, height var(--transition) ease;
 }
 
 .gallery .gallery-wrap:hover {
   transform: scale(1.1);
-  z-index: 10;
+  z-index: 9999;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
   height: auto;
   overflow: visible;
@@ -895,6 +906,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* instant swap delayed until midway through the scale transition */
   transition: object-fit 0s 0.15s;
 }
 
@@ -911,7 +923,7 @@ section {
   right: 30px;
   top: 30px;
   bottom: 30px;
-  transition: all ease-in-out 0.3s;
+  transition: all ease-in-out var(--transition);
   z-index: 2;
   opacity: 0;
 }
@@ -923,13 +935,13 @@ section {
   left: 0;
   right: 0;
   bottom: 0;
-  text-align: center;
+  background: linear-gradient(10deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 20%, transparent 40%);
   z-index: 3;
-  transition: all ease-in-out 0.3s;
+  transition: all ease-in-out var(--transition);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
+  padding: 15px;
 }
 
 .gallery .gallery-wrap .gallery-info::before {
@@ -942,7 +954,7 @@ section {
   left: 35px;
   border-top: 3px solid #fff;
   border-left: 3px solid #fff;
-  transition: all 0.5s ease 0s;
+  transition: all var(--transition) ease;
   z-index: 9994;
 }
 
@@ -956,47 +968,23 @@ section {
   right: 35px;
   border-bottom: 3px solid #fff;
   border-right: 3px solid #fff;
-  transition: all 0.5s ease 0s;
+  transition: all var(--transition) ease;
   z-index: 9994;
 }
 
 .gallery .gallery-wrap .gallery-info h4 {
-  font-size: 20px;
+  font-size: 16px;
   color: #fff;
   font-weight: 600;
-}
-
-.gallery .gallery-wrap .gallery-info p {
-  color: #ffffff;
-  font-size: 14px;
-  text-transform: uppercase;
-  padding: 0;
   margin: 0;
 }
 
-.gallery .gallery-wrap .gallery-links {
-  text-align: center;
-  z-index: 4;
-}
-
-.gallery .gallery-wrap .gallery-links a {
+.gallery .gallery-wrap .gallery-info p {
   color: #fff;
-  margin: 0 2px;
-  font-size: 28px;
-  display: inline-block;
-  transition: 0.3s;
-}
-
-.gallery .gallery-wrap .gallery-links a:hover {
-  color: #733993;
-}
-
-.gallery .gallery-wrap:hover::before {
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 1;
+  font-size: 12px;
+  text-transform: uppercase;
+  padding: 0;
+  margin: 0;
 }
 
 .gallery .gallery-wrap:hover .gallery-info {
@@ -1096,7 +1084,7 @@ section {
   top: 0;
   left: 0;
   right: 0;
-  transition: 0.2s;
+  transition: var(--transition);
 }
 
 .leadership .member .member-info-content {
@@ -1104,7 +1092,7 @@ section {
   left: 50px;
   right: 0;
   bottom: 0;
-  transition: bottom 0.4s;
+  transition: bottom var(--transition);
 }
 
 .leadership .member .member-info-content h4 {
@@ -1127,20 +1115,20 @@ section {
   top: 0;
   bottom: 0;
   width: 50px;
-  transition: left ease-in-out 0.3s;
+  transition: left ease-in-out var(--transition);
   background: rgba(0, 0, 0, 0.5);
   text-align: center;
 }
 
 .leadership .member .social a {
-  transition: color 0.3s;
+  transition: color var(--transition);
   display: block;
   color: #fff;
   margin-top: 15px;
 }
 
 .leadership .member .social a:hover {
-  color: var(--purple);
+  color: var(--gold);
 }
 
 .leadership .member .social i {
@@ -1151,17 +1139,17 @@ section {
 .leadership .member:hover .member-info {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 20%, rgba(0, 212, 255, 0) 100%);
   opacity: 1;
-  transition: 0.4s;
+  transition: var(--transition);
 }
 
 .leadership .member:hover .member-info-content {
   bottom: 30px;
-  transition: bottom 0.4s;
+  transition: bottom var(--transition);
 }
 
 .leadership .member:hover .social {
   left: 0;
-  transition: left ease-in-out 0.3s;
+  transition: left ease-in-out var(--transition);
 }
 
 /*--------------------------------------------------------------
@@ -1267,7 +1255,7 @@ section {
   justify-content: center;
   align-items: center;
   border-radius: 50px;
-  transition: all 0.3s ease-in-out;
+  transition: all var(--transition) ease-in-out;
 }
 
 .contact .info h4 {
@@ -1304,7 +1292,7 @@ section {
   text-align: center;
   width: 36px;
   height: 36px;
-  transition: 0.3s;
+  transition: var(--transition);
   margin-right: 10px;
 }
 
@@ -1392,7 +1380,7 @@ section {
   border: 0;
   padding: 10px 24px;
   color: #fff;
-  transition: 0.4s;
+  transition: var(--transition);
   border-radius: 4px;
 }
 
@@ -1462,6 +1450,10 @@ section {
   color: #fff;
 }
 
+#footer .footer-top a:hover {
+  color: var(--purple);
+}
+
 #footer .footer-top .social-links a {
   font-size: 18px;
   display: inline-block;
@@ -1474,7 +1466,7 @@ section {
   text-align: center;
   width: 36px;
   height: 36px;
-  transition: 0.3s;
+  transition: var(--transition);
 }
 
 #footer .footer-top .social-links a:hover {
@@ -1520,7 +1512,7 @@ section {
 
 #footer .footer-top .footer-links ul a {
   color: #fff;
-  transition: 0.3s;
+  transition: var(--transition);
   display: inline-block;
   line-height: 1;
 }
@@ -1554,7 +1546,7 @@ section {
   padding: 0 20px;
   background: var(--purple);
   color: #fff;
-  transition: 0.3s;
+  transition: var(--transition);
   border-radius: 0 4px 4px 0;
 }
 
