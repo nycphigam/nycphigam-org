@@ -7,6 +7,14 @@
 */
 
 /*--------------------------------------------------------------
+# Variables
+--------------------------------------------------------------*/
+:root {
+  --purple: #500878;
+  --gold: #dba900;
+}
+
+/*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
 body {
@@ -15,12 +23,12 @@ body {
 }
 
 a {
-  color: #500878;
+  color: var(--purple);
   text-decoration: none;
 }
 
 a:hover {
-  color: #dba900;
+  color: var(--gold);
   text-decoration: none;
 }
 
@@ -48,7 +56,7 @@ h6 {
   right: 15px;
   bottom: 15px;
   z-index: 996;
-  background: #500878;
+  background: var(--purple);
   width: 40px;
   height: 40px;
   border-radius: 4px;
@@ -62,7 +70,7 @@ h6 {
 }
 
 .back-to-top:hover {
-  background: #21cfaf;
+  background: var(--gold);
   color: #fff;
 }
 
@@ -171,7 +179,7 @@ h6 {
   height: 2px;
   bottom: 3px;
   left: 0;
-  background-color: #500878;
+  background-color: var(--gold);
   visibility: hidden;
   width: 0px;
   transition: all 0.3s ease-in-out 0s;
@@ -225,7 +233,7 @@ h6 {
 .navbar .dropdown ul a:hover,
 .navbar .dropdown ul .active:hover,
 .navbar .dropdown ul li:hover>a {
-  color: #500878;
+  color: var(--purple);
 }
 
 .navbar .dropdown:hover>ul {
@@ -329,7 +337,7 @@ h6 {
 .navbar-mobile a:hover,
 .navbar-mobile .active,
 .navbar-mobile li:hover>a {
-  color: #500878;
+  color: var(--purple);
 }
 
 .navbar-mobile .getstarted,
@@ -364,7 +372,7 @@ h6 {
 .navbar-mobile .dropdown ul a:hover,
 .navbar-mobile .dropdown ul .active:hover,
 .navbar-mobile .dropdown ul li:hover>a {
-  color: #500878;
+  color: var(--purple);
 }
 
 .navbar-mobile .dropdown>.dropdown-active {
@@ -374,17 +382,13 @@ h6 {
 /*--------------------------------------------------------------
 # Hero Section
 --------------------------------------------------------------*/
-#hero {
-  width: 100%;
-  height: calc(100vh - 70px);
+#hero, #register {
   background: url("../img/hero-bg.jpg") center center;
   background-size: cover;
   position: relative;
-  margin-top: 70px;
-  padding: 0;
 }
 
-#hero:before {
+#hero:before, #register:before {
   content: "";
   background: rgba(0, 0, 0, 0.4);
   position: absolute;
@@ -392,6 +396,17 @@ h6 {
   top: 0;
   left: 0;
   right: 0;
+}
+
+#hero {
+  width: 100%;
+  height: calc(100vh - 70px);
+  margin-top: 70px;
+  padding: 0;
+}
+
+#register {
+  padding: 60px 0;
 }
 
 #hero .container {
@@ -427,12 +442,12 @@ h6 {
 }
 
 #hero .btn-get-started:hover {
-  border-color: #500878;
-  background: #500878;
+  border-color: var(--purple);
+  background: var(--purple);
 }
 
 @media (min-width: 1024px) {
-  #hero {
+  #hero, #register {
     background-attachment: fixed;
   }
 }
@@ -474,12 +489,17 @@ section {
   text-align: center;
 }
 
+.section-title h2,
+.about h3,
+.inner-page h1 {
+  color: var(--purple);
+}
+
 .section-title h2 {
   font-size: 36px;
   font-weight: 300;
   margin-bottom: 20px;
   padding-bottom: 0;
-  color: #21413c;
 }
 
 .section-title p {
@@ -554,7 +574,6 @@ section {
 .about h3 {
   font-weight: 400;
   font-size: 34px;
-  color: #21413c;
 }
 
 .about .icon-box {
@@ -564,7 +583,7 @@ section {
 .about .icon-box i {
   font-size: 48px;
   float: left;
-  color: #500878;
+  color: var(--purple);
 }
 
 .about .icon-box h4 {
@@ -602,7 +621,7 @@ section {
   display: block;
   font-size: 24px;
   font-weight: 400;
-  color: #500878;
+  color: var(--purple);
 }
 
 .events .content-item h4 {
@@ -641,7 +660,7 @@ section {
 }
 
 .features .nav-link:hover {
-  color: #500878;
+  color: var(--purple);
 }
 
 .features .nav-link h4 {
@@ -659,7 +678,7 @@ section {
 }
 
 .features .nav-link.active h4 {
-  color: #500878;
+  color: var(--purple);
 }
 
 .features .tab-pane.active {
@@ -808,11 +827,11 @@ section {
   height: 12px;
   background-color: #fff;
   opacity: 1;
-  border: 1px solid #500878;
+  border: 1px solid var(--purple);
 }
 
 .testimonials .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: #500878;
+  background-color: var(--purple);
 }
 
 /*--------------------------------------------------------------
@@ -848,7 +867,7 @@ section {
 
 .gallery #gallery-flters li:hover,
 .gallery #gallery-flters li.filter-active {
-  color: #500878;
+  color: var(--purple);
 }
 
 .gallery #gallery-flters li:last-child {
@@ -856,11 +875,32 @@ section {
 }
 
 .gallery .gallery-wrap {
-  transition: 0.3s;
   position: relative;
   overflow: hidden;
   z-index: 1;
   background: rgba(0, 0, 0, 0.6);
+  height: 250px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+}
+
+.gallery .gallery-wrap:hover {
+  transform: scale(1.1);
+  z-index: 10;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  height: auto;
+  overflow: visible;
+}
+
+.gallery .gallery-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: object-fit 0s 0.15s;
+}
+
+.gallery .gallery-wrap:hover img {
+  height: auto;
+  object-fit: contain;
 }
 
 .gallery .gallery-wrap::before {
@@ -994,11 +1034,11 @@ section {
   height: 12px;
   background-color: #fff;
   opacity: 1;
-  border: 1px solid #500878;
+  border: 1px solid var(--purple);
 }
 
 .gallery-details .gallery-details-slider .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: #500878;
+  background-color: var(--purple);
 }
 
 .gallery-details .gallery-info {
@@ -1100,7 +1140,7 @@ section {
 }
 
 .leadership .member .social a:hover {
-  color: #500878;
+  color: var(--purple);
 }
 
 .leadership .member .social i {
@@ -1189,7 +1229,7 @@ section {
 }
 
 .faq .faq-list a.collapsed:hover {
-  color: #500878;
+  color: var(--purple);
 }
 
 .faq .faq-list a.collapsed .icon-show {
@@ -1218,7 +1258,7 @@ section {
 
 .contact .info i {
   font-size: 20px;
-  color: #500878;
+  color: var(--purple);
   float: left;
   width: 44px;
   height: 44px;
@@ -1269,14 +1309,14 @@ section {
 }
 
 .contact .info .social-links a:hover {
-  background: #500878;
+  background: var(--purple);
   color: #fff;
 }
 
 .contact .info .email:hover i,
 .contact .info .address:hover i,
 .contact .info .phone:hover i {
-  background: #500878;
+  background: var(--purple);
   color: #fff;
 }
 
@@ -1348,7 +1388,7 @@ section {
 }
 
 .contact .php-email-form button[type=submit] {
-  background: #500878;
+  background: var(--purple);
   border: 0;
   padding: 10px 24px;
   color: #fff;
@@ -1357,7 +1397,7 @@ section {
 }
 
 .contact .php-email-form button[type=submit]:hover {
-  background: #dba900;
+  background: var(--gold);
 }
 
 @keyframes animate-loading {
@@ -1371,6 +1411,18 @@ section {
 }
 
 /*--------------------------------------------------------------
+# Register
+--------------------------------------------------------------*/
+#register .container {
+  position: relative;
+  z-index: 2;
+}
+
+#register .section-title h2 {
+  color: #fff;
+}
+
+/*--------------------------------------------------------------
 # Footer
 --------------------------------------------------------------*/
 #footer {
@@ -1381,8 +1433,8 @@ section {
 }
 
 #footer .footer-top {
-  background: #0c1817;
-  border-bottom: 1px solid #18302c;
+  background: #000000;
+  border-bottom: 1px solid #222222;
   padding: 60px 0 30px 0;
 }
 
@@ -1406,10 +1458,14 @@ section {
   color: #fff;
 }
 
+#footer .footer-top a {
+  color: #fff;
+}
+
 #footer .footer-top .social-links a {
   font-size: 18px;
   display: inline-block;
-  background: #1c3733;
+  background: #333333;
   color: #fff;
   line-height: 1;
   padding: 8px 0;
@@ -1422,7 +1478,7 @@ section {
 }
 
 #footer .footer-top .social-links a:hover {
-  background: #500878;
+  background: var(--purple);
   color: #fff;
   text-decoration: none;
 }
@@ -1496,7 +1552,7 @@ section {
   background: none;
   font-size: 16px;
   padding: 0 20px;
-  background: #500878;
+  background: var(--purple);
   color: #fff;
   transition: 0.3s;
   border-radius: 0 4px 4px 0;

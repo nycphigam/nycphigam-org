@@ -3,18 +3,20 @@
   <div class="container d-flex justify-content-between">
 
     <div class="logo">
-      <h1><a href="{% url 'index' %}"><img src="{% static 'hq_assets/Phi Gamma Delta BCL Logo - Shield - Color.png' %}"
+      <h1><a href="{% url 'index' %}"><img src="{% static 'hq_assets/xi-graduate-shield.png' %}"
                                            class="img-fluid">&nbsp;NYC Phi Gam</a></h1>
     </div>
 
     <nav id="navbar" class="navbar">
       <ul>
-        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#leadership{% else %}{% url 'index' %}#leadership{% endif %}">Leadership</a></li>
         <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#about{% else %}{% url 'index' %}#about{% endif %}">About Us</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#leadership{% else %}{% url 'index' %}#leadership{% endif %}">Leadership</a></li>
         <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#gallery{% else %}{% url 'index' %}#gallery{% endif %}">Gallery</a></li>
         <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#faq{% else %}{% url 'index' %}#faq{% endif %}">FAQ</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#register{% else %}{% url 'index' %}#register{% endif %}">Register</a></li>
+        <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}scrollto{% endif %}" href="{% if request.resolver_match.url_name == 'index' %}#donate{% else %}{% url 'index' %}#donate{% endif %}">Donate</a></li>
+        <li><a class="nav-link" href="{% url 'dues' %}">Dues</a></li>
         <li><a class="nav-link" href="{% url 'pig-dinner' %}">Pig Dinner</a></li>
-        <li><a class="nav-link" href="https://phigam.org/">Headquarters<i class="bx bx-link-external"></i></a></li>
       </ul>
       <i class="bi bi-list mobile-nav-toggle"></i>
     </nav>

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main id="main">
+  <section class="breadcrumbs">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li>Dues</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="inner-page">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+          <h1 class="mb-4">Pay Dues</h1>
+
+          <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+          <stripe-buy-button
+            buy-button-id="buy_btn_1TiorxRxMsBrgjbWLu3XNBg0"
+            publishable-key="pk_live_51PaK2NRxMsBrgjbWpIzxMCBf5H0JHD4N9T1N7XV815h0u5In1BnfjOuqwEoKQKXSAJisBCNALXQ6MhnB67DoQaPX00wmW5ELzh">
+          </stripe-buy-button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
