@@ -14,12 +14,14 @@
     </div>
   </section>
 
-  <section class="inner-page">
-    <div class="container">
+  <section>
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Frank Norris Pig Dinner</h2>
+      </div>
+
       <div class="row">
         <div class="col-lg-8 mx-auto">
-          <h1 class="text-center mb-4">Frank Norris Pig Dinner</h1>
-
           <img src="{% static 'photos/pig-dinner-splash-square.jpeg' %}" alt="Frank Norris Pig Dinner"
             class="img-fluid rounded w-100 mb-4">
 
@@ -27,10 +29,21 @@
             Saturday, November 7 at <a href="https://leitaonyc.com/" target="_blank">Leitao</a> in Manhattan.</p>
 
           <p>The evening will run from 6:00 PM to 9:00 PM and includes a family style meal along with 3 drink tickets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="row mt-5">
-            <h3 class="text-center mb-4">Purchase Tickets</h3>
-            <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+  <section class="section-bg">
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Purchase Tickets</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <script async src="https://js.stripe.com/v3/buy-button.js"></script>
+          <div class="row">
             <div class="col-12 mb-3">
               <div class="card">
                 <div class="card-body">
