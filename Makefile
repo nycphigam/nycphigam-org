@@ -2,7 +2,9 @@
 
 VENV_PYTHON ?= .venv/bin/python
 
-.PHONY: help setup run stop test clean
+.PHONY: help setup run stop test optimize-images clean
+
+IMAGE_OPTIMIZER := scripts/optimize-images.sh
 
 help: ## Show available commands.
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*##/ {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -22,6 +24,9 @@ test: ## Run Django checks and tests.
 	./scripts/postgres.sh start
 	$(VENV_PYTHON) scripts/manage.py check
 	$(VENV_PYTHON) scripts/manage.py test
+
+optimize-images: ## Create or refresh WebP site images.
+	$(IMAGE_OPTIMIZER)
 
 clean: ## Stop PostgreSQL and remove local data.
 	$(MAKE) stop
