@@ -49,27 +49,11 @@
 
           <div class="col-md-4 col-6" data-aos="fade-up">
             <div class="member">
-              <img src="{% static 'photos/leadership/vijay-sekhara.jpg' %}" class="img-fluid" alt="">
-              <div class="member-info">
-                <div class="member-info-content">
-                  <h4>S. Vijay Sekhara</h4>
-                  <span>President</span>
-                  <span>Connecticut 2012</span>
-                </div>
-                <div class="social">
-                  <a href="https://www.linkedin.com/in/vijaysekhara"><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="member">
-              <img src="{% static 'photos/leadership/dustin-fox.jpg' %}" class="img-fluid" alt="">
+              <img src="{% static 'photos/leadership/dustin-fox.jpg' %}" class="img-fluid" alt="Dustin Fox">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Dustin Fox</h4>
-                  <span>Treasurer</span>
+                  <span>President</span>
                   <span>Idaho 2018</span>
                 </div>
                 <div class="social">
@@ -77,6 +61,18 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+            <a href="{% url 'treasurer-vacancy' %}" class="member vacancy-member">
+              <img src="{% static 'photos/leadership/treasurer-vacancy.svg' %}" class="img-fluid" alt="Treasurer position available. Learn how to get involved.">
+              <div class="member-info">
+                <div class="member-info-content">
+                  <h4>Treasurer</h4>
+                  <span>Position Available</span>
+                </div>
+              </div>
+            </a>
           </div>
 
           <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
