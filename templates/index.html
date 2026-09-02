@@ -18,15 +18,15 @@
       <div class="container">
 
         <div class="row">
-          <div class="col-xl-6 col-lg-7" data-aos="fade-right">
-            <img src="{% static 'photos/about_us.jpg' %}" class="img-fluid" alt="">
+          <div class="col-xl-6 col-lg-7">
+            <img src="{% static 'photos/about_us.optimized.webp' %}" class="img-fluid" width="1200" height="1200" alt="">
           </div>
           <div class="col-xl-6 col-lg-5 pt-5 pt-lg-0">
-            <h3 data-aos="fade-up">About us</h3>
-            <p data-aos="fade-up">Originally founded in 1898, the Xi Graduate Chapter has proved year after year that the Phi Gamma Delta fraternity is not for college days alone. Providing opportunities for brothers from chapters across the country to come together and bond through brotherhood, community service, and undergraduate mentorship. All in the greatest city in the world.</p>
-            <p data-aos="fade-up">In 2020 the COVID-19 pandemic caused the chapter to lose it's national recognition. On February 15th 2024 a group of brothers decided to revive the historic chapter. The chapter was officially recognized and granted active status at the 176th Ekklesia on August 16th, 2024. Now over 100 members and growing, we charge forth towards restoring the chapter to it's former glory.</p>
-            <p data-aos="fade-up">For more information about our storied history:</p>
-            <div data-aos="fade-up">
+            <h3>About us</h3>
+            <p>Originally founded in 1898, the Xi Graduate Chapter has proved year after year that the Phi Gamma Delta fraternity is not for college days alone. Providing opportunities for brothers from chapters across the country to come together and bond through brotherhood, community service, and undergraduate mentorship. All in the greatest city in the world.</p>
+            <p>In 2020 the COVID-19 pandemic caused the chapter to lose it's national recognition. On February 15th 2024 a group of brothers decided to revive the historic chapter. The chapter was officially recognized and granted active status at the 176th Ekklesia on August 16th, 2024. Now over 100 members and growing, we charge forth towards restoring the chapter to it's former glory.</p>
+            <p>For more information about our storied history:</p>
+            <div>
               <li><a href="https://connect.phigam.org/earlyhistory">Fraternity Early History</a></li>
               <li><a href="https://connect.phigam.org/graduatechapters2012">The Story of Graduate Chapters</a></li>
               <li><a href="https://connect.phigam.org/b9-pages/about/history/newyork">History of Phi Gamma Delta in NYC</a></li>
@@ -41,15 +41,15 @@
     <section id="leadership" class="leadership section-bg">
       <div class="container">
 
-        <div class="section-title" data-aos="fade-up">
+        <div class="section-title">
           <h2>Leadership</h2>
         </div>
 
         <div class="row">
 
-          <div class="col-md-4 col-6" data-aos="fade-up">
+          <div class="col-md-4 col-6">
             <div class="member">
-              <img src="{% static 'photos/leadership/dustin-fox.jpg' %}" class="img-fluid" alt="Dustin Fox">
+              <img src="{% static 'photos/leadership/dustin-fox.optimized.webp' %}" class="img-fluid" width="800" height="800" alt="Dustin Fox">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Dustin Fox</h4>
@@ -63,7 +63,7 @@
             </div>
           </div>
 
-          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-md-4 col-6">
             <a href="{% url 'treasurer-vacancy' %}" class="member vacancy-member">
               <img src="{% static 'photos/leadership/treasurer-vacancy.svg' %}" class="img-fluid" alt="Treasurer position available. Learn how to get involved.">
               <div class="member-info">
@@ -75,9 +75,9 @@
             </a>
           </div>
 
-          <div class="col-md-4 col-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-md-4 col-6">
             <div class="member">
-              <img src="{% static 'photos/leadership/matt-adams.jpg' %}" class="img-fluid" alt="">
+              <img src="{% static 'photos/leadership/matt-adams.optimized.webp' %}" class="img-fluid" width="800" height="800" alt="">
               <div class="member-info">
                 <div class="member-info-content">
                   <h4>Matt Adams</h4>
@@ -106,7 +106,8 @@
           {% for photo in gallery_photos %}
           <div class="col-lg-4 col-md-6 gallery-item" data-aos="fade-up">
             <div class="gallery-wrap">
-              <img src="{% static photo.path %}" class="img-fluid" alt="">
+              <img src="{% static photo.path %}" class="img-fluid" decoding="async"
+                style="object-position: {{ photo.crop_position }};" alt="">
               <div class="gallery-info">
                 <h4>{{ photo.event }}</h4>
                 <p>{{ photo.date }}</p>
