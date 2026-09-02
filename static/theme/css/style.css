@@ -19,8 +19,15 @@
 # General
 --------------------------------------------------------------*/
 body {
-  font-family: "Open Sans", sans-serif;
   color: #444444;
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", sans-serif;
+  min-height: 100vh;
+}
+
+#main {
+  flex: 1;
 }
 
 a {
@@ -507,6 +514,25 @@ section {
 
 .section-title p {
   margin-bottom: 0;
+}
+
+.treasurer-vacancy {
+  margin-top: 72px;
+}
+
+.treasurer-vacancy-poster {
+  max-height: 500px;
+}
+
+.treasurer-vacancy-source {
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 992px) {
+  .treasurer-vacancy {
+    margin-top: 60px;
+  }
 }
 
 /*--------------------------------------------------------------
@@ -1075,6 +1101,26 @@ section {
   background: #343a40;
   position: relative;
   overflow: hidden;
+}
+
+.leadership a.member {
+  color: inherit;
+  display: block;
+  text-decoration: none;
+}
+
+.leadership .vacancy-member .member-info {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 20%, rgba(0, 212, 255, 0) 100%);
+  opacity: 1;
+}
+
+.leadership .vacancy-member .member-info-content {
+  bottom: 30px;
+}
+
+.leadership .vacancy-member:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .leadership .member .member-info {

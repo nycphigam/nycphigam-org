@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main id="main">
+  <section class="inner-page treasurer-vacancy">
+    <div class="container">
+      <div class="row justify-content-center align-items-center g-4">
+        <div class="col-md-4 text-center">
+          <img src="{% static 'photos/treasurer/i-want-you.jpg' %}" class="img-fluid treasurer-vacancy-poster" alt="Uncle Sam points toward the viewer on an I Want You poster.">
+          <p class="treasurer-vacancy-source"><a href="https://commons.wikimedia.org/wiki/File:I_Want_You_for_U.S._Army.jpg">Poster source: Wikimedia Commons</a></p>
+        </div>
+        <div class="col-md-8">
+          <p>We are currently looking for a brother to fill our treasurer position on the cabinet, if you are looking to get involved this is a perfect way to get started! We are holding elections in December 2026, if you're interested please send us an email at: <a href="mailto:secretary@nycphigam.org">secretary@nycphigam.org</a>!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

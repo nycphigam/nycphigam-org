@@ -9,4 +9,5 @@ urlpatterns = [
     path(r'', index, name='index'),
     path(r'pig', TemplateView.as_view(template_name='pig-dinner.html'), name='pig-dinner'),
     path(r'dues', TemplateView.as_view(template_name='dues.html'), name='dues'),
+    path(r'treasurer-vacancy', TemplateView.as_view(template_name='treasurer-vacancy.html'), name='treasurer-vacancy'),
 ]
