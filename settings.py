@@ -57,8 +57,13 @@ MIDDLEWARE = [
 
 # DATABASES AND CACHING
 
-DATABASES = {'default': dj_database_url.config(conn_max_age=600,
-                                               default='postgres://localhost:5432/{}'.format(APP_NAME))}
+DEFAULT_DATABASE_URL = 'postgres://localhost:{port}/{name}'.format(
+    port=os.getenv('POSTGRES_PORT', '5432'),
+    name=os.getenv('DATABASE_NAME', APP_NAME),
+)
+DATABASES = {
+    'default': dj_database_url.config(conn_max_age=600, default=DEFAULT_DATABASE_URL),
+}
 
 REDIS_LOCATION = '{0}/{1}'.format(os.getenv('REDIS_URL', 'redis://127.0.0.1:6379'), 0)
 CACHES = {

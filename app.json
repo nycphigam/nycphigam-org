@@ -12,7 +12,7 @@
   "environments": {
     "test": {
       "scripts": {
-        "test": "python manage.py test"
+        "test": "python scripts/manage.py test"
       }
     }
   },
@@ -25,8 +25,5 @@
     }
   },
   "name": "nycphigam.org",
-  "scripts": {
-    "postdeploy": "python manage.py migrate"
-  },
   "stack": "heroku-22"
 }
