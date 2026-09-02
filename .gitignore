@@ -43,7 +43,9 @@ test-results/
 
 # virtual environments
 .env
+.venv/
 ENV/
 
 # django specific things
+.postgres/
 staticfiles/
