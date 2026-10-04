@@ -11,6 +11,7 @@
   <meta content="" name="keywords">
 
   <!-- Link preview (og:image is absolute; crawlers require a fully-qualified URL) -->
+  {% block og_meta %}
   <meta property="og:site_name" content="NYC Phi Gam">
   <meta property="og:title" content="NYC Phi Gam">
   <meta property="og:type" content="website">
@@ -21,6 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NYC Phi Gam">
   <meta name="twitter:image" content="https://www.nycphigam.org{% static 'hq_assets/xi-graduate-shield.png' %}">
+  {% endblock %}
 
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicons/apple-touch-icon.png' %}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicons/favicon-32x32.png' %}">
