@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block og_meta %}
+<meta property="og:site_name" content="NYC Phi Gam">
+<meta property="og:title" content="Pig Dinner Songs | NYC Phi Gam">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nycphigam.org/pig/songs">
+<meta property="og:image" content="https://www.nycphigam.org{% static 'photos/pig-dinner-splash-square.jpeg' %}">
+<meta property="og:image:width" content="4080">
+<meta property="og:image:height" content="2296">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pig Dinner Songs | NYC Phi Gam">
+<meta name="twitter:image" content="https://www.nycphigam.org{% static 'photos/pig-dinner-splash-square.jpeg' %}">
+{% endblock %}
+
+{% block content %}
+<main id="main">
+  <section class="breadcrumbs">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'pig-dinner' %}">Pig Dinner</a></li>
+          <li>Songs</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" data-aos="fade-up">
+      <div class="section-title">
+        <h2>Pig Dinner Songs</h2>
+        <p>Brush up on the songs before the ceremony &mdash; click to listen.</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Doxology</h5>
+              <p class="text-muted mb-2">Sung to close the ceremony &mdash; recorded by the Fraternity, 1960.</p>
+              <audio controls preload="none" style="width: 100%;">
+                <source src="{% static 'audio/doxology.mp3' %}" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+          </div>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Bringing in the Pig</h5>
+              <p class="text-muted mb-2">Sung as the pig is carried in &mdash; from the Fraternity's Virtual Pig Dinner.</p>
+              <audio controls preload="none" style="width: 100%;">
+                <source src="{% static 'audio/bringing-in-the-pig.mp3' %}" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
