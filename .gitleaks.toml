@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+# Stripe publishable keys are public by design (shipped to every browser).
+[[allowlists]]
+description = "Stripe publishable keys"
+regexes = ['''pk_(live|test)_[A-Za-z0-9]+''']

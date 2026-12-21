@@ -54,3 +54,8 @@ overrides live in `GALLERY_CROP_POSITIONS`.
 
 Uses the
 [Maxim Bootstrap theme](https://bootstrapmade.com/maxim-free-onepage-bootstrap-theme).
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). No license is granted: the source is
+visible for collaboration, but all rights are reserved.
