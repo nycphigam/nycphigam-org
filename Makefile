@@ -6,6 +6,9 @@ VENV_PYTHON ?= .venv/bin/python
 
 IMAGE_OPTIMIZER := scripts/optimize-images.sh
 
+# Local commands run with DEBUG on; production defaults it off.
+export DJANGO_DEBUG = True
+
 help: ## Show available commands.
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*##/ {printf "\033[36m%-16s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 

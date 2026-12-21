@@ -16,13 +16,13 @@ Run `make help` to see all available commands.
   No deploy workflow lives in this repo — releases appear as `Deploy <sha>` in
   `heroku releases -a nycphigam`. The `release` phase runs migrations.
 - **Stack**: heroku-24, 1 web dyno (Basic). Addons: `heroku-postgresql`
-  (essential-0) and `mailgun` (powers outbound email). No worker dyno is scaled
-  even though the Procfile defines one.
+  (essential-0) and `mailgun` (powers outbound email).
+- **Required config vars**: `DJANGO_SECRET_KEY`. The app refuses to start
+  without it unless `DJANGO_DEBUG=True`.
 - **DNS**: only `www.nycphigam.org` is configured (CNAME to Heroku). The bare
   apex `nycphigam.org` has no DNS record.
-- **No IaC**: the app is configured via the Heroku console. `app.json` is a
-  stale, unenforced manifest (says heroku-22 + worker; reality is heroku-24, no
-  worker) — treat the console as the source of truth until it's fixed or the
+- **No IaC**: the app is configured via the Heroku console. `app.json` is an
+  unenforced manifest — treat the console as the source of truth until the
   infra moves to Terraform.
 - Useful commands: `heroku apps:info -a nycphigam`,
   `heroku releases -a nycphigam`, `heroku domains -a nycphigam`,
