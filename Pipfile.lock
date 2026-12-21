@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "69226fa88505740c363e55bffafe1cde2f9b8a8e0c975449c467a25c07bc0c78"
+            "sha256": "29376b4c71b25de9471b88cbfc4c011198ed12dd7e0996511f5fb085b236ac56"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -535,11 +535,11 @@
         },
         "pytz": {
             "hashes": [
-                "sha256:360b9e3dbb49a209c21ad61809c7fb453643e048b38924c765813546746e81c3",
-                "sha256:5ddf76296dd8c44c26eb8f4b6f35488f3ccbf6fbbd7adee0b7262d43f0ec2f00"
+                "sha256:2211d3fcf9a797d3405cac96ac7f61d80e6a644f72a3309607282fe8a2010c5d",
+                "sha256:dd95840dd199baea12d9cc096a1d452caa6596a1c1e4b5f3dbd1541855d5e815"
             ],
             "index": "pypi",
-            "version": "==2025.2"
+            "version": "==2026.3.post1"
         },
         "rcssmin": {
             "hashes": [
