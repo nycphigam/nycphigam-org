@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "69226fa88505740c363e55bffafe1cde2f9b8a8e0c975449c467a25c07bc0c78"
+            "sha256": "19550a72f39808609dfd3282d58c3b00748b00ab738adb73a071e646aa206d3d"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -98,11 +98,12 @@
         },
         "dj-database-url": {
             "hashes": [
-                "sha256:43950018e1eeea486bf11136384aec0fe55b29fe6fd8a44553231b85661d9383",
-                "sha256:8994961efb888fc6bf8c41550870c91f6f7691ca751888ebaa71442b7f84eff8"
+                "sha256:544e015fee3efa5127a1eb1cca465f4ace578265b3671fe61d0ed7dbafb5ec8a",
+                "sha256:63c20e4bbaa51690dfd4c8d189521f6bf6bc9da9fcdb23d95d2ee8ee87f9ec62"
             ],
             "index": "pypi",
-            "version": "==3.0.1"
+            "markers": "python_version >= '3.10'",
+            "version": "==3.1.2"
         },
         "django": {
             "hashes": [
