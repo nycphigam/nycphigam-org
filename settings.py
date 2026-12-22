@@ -1,7 +1,7 @@
 import os
+import secrets
 
 import dj_database_url
-from django.core.exceptions import ImproperlyConfigured
 
 APP_NAME = 'nycphigam'
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -10,11 +10,10 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
 
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', '')
-if not SECRET_KEY:
-    if not DEBUG:
-        raise ImproperlyConfigured('DJANGO_SECRET_KEY must be set when DEBUG is off.')
-    SECRET_KEY = 'insecure-local-development-key'
+# A fresh key each boot is safe here: the site has no logins, no admin and no
+# POST forms, so nothing signed by it has to outlive the process. Set
+# DJANGO_SECRET_KEY to keep sessions valid across restarts.
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or secrets.token_urlsafe(64)
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 ALLOWED_HOSTS = ['*']

@@ -17,8 +17,8 @@ Run `make help` to see all available commands.
   `heroku releases -a nycphigam`. The `release` phase runs migrations.
 - **Stack**: heroku-24, 1 web dyno (Basic). Addons: `heroku-postgresql`
   (essential-0) and `mailgun` (powers outbound email).
-- **Required config vars**: `DJANGO_SECRET_KEY`. The app refuses to start
-  without it unless `DJANGO_DEBUG=True`.
+- **Config vars**: all optional. `DJANGO_SECRET_KEY` is generated per boot when
+  unset, and `DJANGO_DEBUG` defaults to off.
 - **DNS**: only `www.nycphigam.org` is configured (CNAME to Heroku). The bare
   apex `nycphigam.org` has no DNS record.
 - **No IaC**: the app is configured via the Heroku console. `app.json` is an
