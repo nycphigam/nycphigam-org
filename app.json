@@ -17,13 +17,10 @@
     }
   },
   "formation": {
-    "worker": {
-      "quantity": 1
-    },
     "web": {
       "quantity": 1
     }
   },
   "name": "nycphigam.org",
-  "stack": "heroku-22"
+  "stack": "heroku-24"
 }

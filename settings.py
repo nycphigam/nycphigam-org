@@ -1,4 +1,5 @@
 import os
+import secrets
 
 import dj_database_url
 
@@ -7,11 +8,15 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # BASIC DJANGO SETTINGS
 
-SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'RESETME')
+DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
+
+# A fresh key each boot is safe here: the site has no logins, no admin and no
+# POST forms, so nothing signed by it has to outlive the process. Set
+# DJANGO_SECRET_KEY to keep sessions valid across restarts.
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or secrets.token_urlsafe(64)
+
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 ALLOWED_HOSTS = ['*']
-
-DEBUG = os.getenv('DJANGO_DEBUG', 'True') == 'True'
 
 TIME_ZONE = 'UTC'
 LANGUAGE_CODE = 'en-us'
@@ -36,13 +41,9 @@ DJANGO_APPS = [
     'django.contrib.sites',
 ]
 THIRD_PARTY_APPS = [
-    'django_extensions',
     'compressor',
 ]
-LOCAL_APPS = [
-    'taskapp',
-]
-INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -55,7 +56,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# DATABASES AND CACHING
+# DATABASES
 
 DEFAULT_DATABASE_URL = 'postgres://localhost:{port}/{name}'.format(
     port=os.getenv('POSTGRES_PORT', '5432'),
@@ -63,24 +64,6 @@ DEFAULT_DATABASE_URL = 'postgres://localhost:{port}/{name}'.format(
 )
 DATABASES = {
     'default': dj_database_url.config(conn_max_age=600, default=DEFAULT_DATABASE_URL),
-}
-
-REDIS_LOCATION = '{0}/{1}'.format(os.getenv('REDIS_URL', 'redis://127.0.0.1:6379'), 0)
-CACHES = {
-    'default': {
-        'BACKEND': 'redis_cache.RedisCache',
-        'LOCATION': REDIS_LOCATION,
-        'OPTIONS': {
-            'DB': 0,
-            'PASSWORD': '',
-            'PARSER_CLASS': 'redis.connection.HiredisParser',
-            'CONNECTION_POOL_CLASS': 'redis.BlockingConnectionPool',
-            'CONNECTION_POOL_CLASS_KWARGS': {
-                'max_connections': 50,
-                'timeout': 20,
-            }
-        }
-    }
 }
 
 # TEMPLATES AND STATIC FILES
@@ -126,19 +109,10 @@ STATICFILES_FINDERS = [
     'compressor.finders.CompressorFinder',
 ]
 
-COMPRESS_PRECOMPILERS = (
-    ('text/x-scss', 'django_libsass.SassCompiler'),
-)
-
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
 
-# CELERY SETTINGS
-
-CELERY_BROKER_URL = REDIS_LOCATION
-CELERY_RESULT_BACKEND = 'django-cache'  # could also use django-db but cache will be generally faster
-CELERY_ACCEPT_CONTENT = ['application/json']
-CELERY_TASK_SERIALIZER = 'json'
-CELERY_RESULT_SERIALIZER = 'json'
-CELERY_TIMEZONE = TIME_ZONE
+# Serve the files listed in each {% compress %} block individually. Combining
+# them needs offline compression, because the dyno filesystem is read-only.
+COMPRESS_ENABLED = False
